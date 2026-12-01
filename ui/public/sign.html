@@ -40,21 +40,22 @@
       <li><b>Approve</b> — izinkan router memakai <b>tepat 1,00 USDC</b> dari dompetmu.</li>
       <li><b>Swap</b> — tukar <b>1,00 USDC → TSLAc</b> (min. sesuai quote segar, slippage 0,5%).</li>
     </ol>
-    Halaman ini <b>tidak pernah mengirim transaksi sendiri</b>. MetaMask akan menampilkan tiap transaksi untuk kamu periksa dan setujui. Periksa <b>jumlah, penerima, dan alamat router</b> di layar MetaMask sebelum mengetuk Konfirmasi. Penerima TSLAc = alamat dompetmu sendiri.
+    Halaman ini <b>tidak pernah mengirim transaksi sendiri</b>. Dompet akan menampilkan tiap transaksi untuk kamu periksa dan setujui. Periksa <b>jumlah, penerima, dan alamat router</b> di layar dompet sebelum mengetuk Konfirmasi. Penerima TSLAc = alamat dompetmu sendiri.
   </div>
 
   <h2>1 · Hubungkan dompet</h2>
-  <p class="small">Buka halaman ini di <b>browser dalam aplikasi MetaMask</b> (ikon browser di MetaMask mobile). Penerima TSLAc otomatis = alamat yang terhubung.</p>
-  <button id="btnConnect">Hubungkan MetaMask</button>
+  <p class="small">Buka halaman ini di <b>browser dalam aplikasi dompetmu</b> (MetaMask: ikon browser; Bitget Wallet: menu DApp/Browser). Penerima TSLAc otomatis = alamat yang terhubung. Saat terhubung, halaman otomatis memindahkan jaringan ke Base (8453).</p>
+  <button id="btnConnect">Hubungkan Dompet</button>
   <div class="card" id="walletBox" style="display:none">
     <div class="row"><span>Alamat dompet</span><b class="mono" id="walletAddr">—</b></div>
     <div class="row"><span>Jaringan</span><b id="chainName">—</b></div>
+    <button class="ghost" id="btnSwitchBase">Pindah ke Base (chain 8453)</button>
     <div class="row"><span>Saldo ETH (gas)</span><b id="ethBal">—</b></div>
     <div class="row"><span>Saldo USDC</span><b id="usdcBal">—</b></div>
     <button class="ghost" id="btnBalance">Perbarui saldo</button>
     <p class="small" id="fundNote">Dompet perlu: <b>1,00 USDC</b> + ETH untuk gas (perkiraan total gas ±0,0000034 ETH; siapkan <b>0,0005 ETH</b> sebagai buffer aman — total ±$1,85).</p>
   </div>
-  <p class="small" id="noEth" style="display:none">window.ethereum tidak ditemukan. Buka halaman ini lewat <b>browser di aplikasi MetaMask</b> (bukan browser biasa / bukan Chrome).</p>
+  <p class="small" id="noEth" style="display:none">window.ethereum tidak ditemukan. Buka halaman ini lewat <b>browser/DApp di aplikasi dompetmu (MetaMask / Bitget Wallet)</b> (bukan browser biasa / bukan Chrome).</p>
 
   <h2>2 · Quote segar (wajib sebelum swap)</h2>
   <div class="card">
@@ -105,6 +106,14 @@
 // ---------- Konstanta (sudah terverifikasi on-chain, 1 Des 2026) ----------
 const RPC_URL = 'https://mainnet.base.org';
 const CHAIN_ID = 8453;
+const BASE_CHAIN_HEX = '0x2105'; // 8453
+const BASE_CHAIN_PARAMS = {
+  chainId: BASE_CHAIN_HEX,
+  chainName: 'Base',
+  nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+  rpcUrls: ['https://mainnet.base.org'],
+  blockExplorerUrls: ['https://basescan.org'],
+};
 const USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const TSLAC = '0xb2000000000000000000001e800a7f5189430cD0';
 const ROUTER = '0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418';
@@ -207,6 +216,42 @@ function updateButtons() {
   if (!hasEth) noEth.style.display = 'block';
 }
 
+// ---------- Pindah jaringan ke Base (otomatis; Bitget iOS tidak punya menu ganti jaringan manual) ----------
+async function switchToBase() {
+  if (typeof window.ethereum === 'undefined') return false;
+  try {
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: BASE_CHAIN_HEX }] });
+    return true;
+  } catch (e) {
+    // 4902 = jaringan Base belum ditambahkan ke dompet → tambahkan dulu, lalu pindah.
+    if (e && e.code === 4902) {
+      try {
+        await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [BASE_CHAIN_PARAMS] });
+        return true;
+      } catch (e2) { return false; }
+    }
+    return false; // pengguna menolak / dompet tidak mendukung
+  }
+}
+async function updateChainDisplay() {
+  try {
+    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+    const ok = parseInt(chainId, 16) === CHAIN_ID;
+    document.getElementById('chainName').textContent = ok
+      ? 'Base Mainnet (8453) ✅'
+      : '⚠️ BUKAN Base Mainnet (chainId ' + parseInt(chainId, 16) + ') — ketuk "Pindah ke Base" di bawah.';
+    return ok;
+  } catch (e) { return false; }
+}
+// Pastikan dompet sedang di Base sebelum kirim transaksi; bila belum, coba pindahkan dulu.
+async function ensureBaseChain() {
+  if (typeof window.ethereum === 'undefined') return false;
+  const onBase = await updateChainDisplay();
+  if (onBase) return true;
+  const switched = await switchToBase();
+  return switched ? await updateChainDisplay() : false;
+}
+
 // ---------- Dompet ----------
 async function connect() {
   if (typeof window.ethereum === 'undefined') { document.getElementById('noEth').style.display = 'block'; return; }
@@ -215,10 +260,11 @@ async function connect() {
   document.getElementById('walletBox').style.display = 'block';
   document.getElementById('walletAddr').textContent = account;
   document.getElementById('swapRecipient').textContent = account;
-  const chainId = await window.ethereum.request({ method: 'eth_chainId' });
-  document.getElementById('chainName').textContent =
-    parseInt(chainId, 16) === CHAIN_ID ? 'Base Mainnet (8453) ✅' :
-    '⚠️ BUKAN Base Mainnet (chainId ' + parseInt(chainId, 16) + ') — pindah jaringan ke Base dulu!';
+  // Otomatis pindah ke Base (Bitget iOS tidak punya menu ganti jaringan manual).
+  const onBase = await ensureBaseChain();
+  if (!onBase) {
+    document.getElementById('chainName').textContent = '⚠️ Masih bukan Base Mainnet — ketuk "Pindah ke Base" di bawah, lalu hubungkan ulang.';
+  }
   document.getElementById('approveData').textContent = encodeApprove(ROUTER, AMOUNT_IN);
   await refreshBalance();
   updateSwapDataPreview();
@@ -242,6 +288,11 @@ async function sendTx(tx) {
   return window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
 }
 document.getElementById('btnConnect').addEventListener('click', connect);
+document.getElementById('btnSwitchBase').addEventListener('click', async () => {
+  const ok = await ensureBaseChain();
+  if (ok) { await refreshBalance(); }
+  updateButtons();
+});
 document.getElementById('btnBalance').addEventListener('click', refreshBalance);
 document.getElementById('btnQuote').addEventListener('click', refreshQuote);
 document.getElementById('btnCopyApprove').addEventListener('click', () => {
@@ -252,8 +303,9 @@ document.getElementById('btnCopySwap').addEventListener('click', () => {
 });
 document.getElementById('btnApprove').addEventListener('click', async () => {
   const st = document.getElementById('approveStatus');
+  if (!(await ensureBaseChain())) { st.textContent = 'Dompet masih bukan di Base Mainnet — ketuk "Pindah ke Base" dulu.'; return; }
   try {
-    st.textContent = 'Menunggu konfirmasi di MetaMask…';
+    st.textContent = 'Menunggu konfirmasi di dompet…';
     const hash = await sendTx({ from: account, to: USDC, value: '0x0', data: encodeApprove(ROUTER, AMOUNT_IN) });
     approveTxHash = hash;
     st.innerHTML = 'Approve terkirim: <a href="https://basescan.org/tx/' + hash + '" target="_blank" rel="noopener">' + hash + '</a> — tunggu konfirmasi (±20 dtk), lalu lanjut Langkah 2.';
@@ -264,6 +316,7 @@ document.getElementById('btnApprove').addEventListener('click', async () => {
 });
 document.getElementById('btnSwap').addEventListener('click', async () => {
   const st = document.getElementById('swapStatus');
+  if (!(await ensureBaseChain())) { st.textContent = 'Dompet masih bukan di Base Mainnet — ketuk "Pindah ke Base" dulu.'; return; }
   if (!quoteIsFresh()) { st.textContent = 'Quote sudah lebih dari 120 detik — ketuk "Perbarui quote" dulu.'; updateButtons(); return; }
   try {
     const deadline = BigInt(Math.floor(Date.now() / 1000) + DEADLINE_SECONDS);
@@ -271,7 +324,7 @@ document.getElementById('btnSwap').addEventListener('click', async () => {
       recipient: account, deadline, amountIn: AMOUNT_IN, amountOutMinimum: quote.minOut, sqrtPriceLimitX96: 0n });
     document.getElementById('swapData').textContent = data;
     document.getElementById('swapDeadline').textContent = new Date(Number(deadline) * 1000).toLocaleString('id-ID') + ' (unix ' + deadline.toString() + ')';
-    st.textContent = 'Menunggu konfirmasi di MetaMask… Periksa: penerima = alamatmu, jumlah = 1,00 USDC, router = 0x9Ee3…D418.';
+    st.textContent = 'Menunggu konfirmasi di dompet… Periksa: penerima = alamatmu, jumlah = 1,00 USDC, router = 0x9Ee3…D418.';
     const hash = await sendTx({ from: account, to: ROUTER, value: '0x0', data });
     st.innerHTML = 'Swap terkirim: <a href="https://basescan.org/tx/' + hash + '" target="_blank" rel="noopener">' + hash + '</a> — cek di Basescan; kirim hash + screenshot ke chacha sebagai bukti.';
   } catch (e) {
