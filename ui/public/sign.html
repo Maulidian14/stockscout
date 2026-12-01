@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockScout — Tandatangani Swap Mainnet ($1 USDC → TSLAc)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 16px; background: #0f172a; color: #e2e8f0; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  h2 { font-size: 16px; margin: 20px 0 8px; border-top: 1px solid #334155; padding-top: 14px; }
+  p, li { font-size: 14px; line-height: 1.55; }
+  .warn { background: #451a03; border: 1px solid #f59e0b; border-radius: 10px; padding: 12px; font-size: 14px; }
+  .ok { background: #052e16; border: 1px solid #22c55e; border-radius: 10px; padding: 12px; font-size: 14px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; margin: 10px 0; }
+  .row { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; padding: 3px 0; }
+  .row b { word-break: break-all; text-align: right; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }
+  button { display: block; width: 100%; padding: 13px; margin: 8px 0; font-size: 16px; font-weight: 700; border: 0; border-radius: 10px; background: #2563eb; color: #fff; cursor: pointer; }
+  button:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
+  button.green { background: #16a34a; }
+  button.ghost { background: #334155; font-size: 14px; font-weight: 600; padding: 10px; }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; font-size: 13px; color: #93c5fd; }
+  .small { font-size: 12px; color: #94a3b8; }
+  .big { font-size: 18px; font-weight: 800; }
+  a { color: #93c5fd; }
+  input[type=text] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>StockScout — Swap Mainnet Pertama</h1>
+  <p><b>$1,00 USDC → TSLAc</b> · Base Mainnet (chain 8453) · Router Aero SwapRouter</p>
+
+  <div class="warn">
+    <b>Baca dulu — halaman ini HANYA mengusulkan 2 transaksi ini, tidak ada yang lain:</b>
+    <ol style="margin:6px 0 0; padding-left:20px;">
+      <li><b>Approve</b> — izinkan router memakai <b>tepat 1,00 USDC</b> dari dompetmu.</li>
+      <li><b>Swap</b> — tukar <b>1,00 USDC → TSLAc</b> (min. sesuai quote segar, slippage 0,5%).</li>
+    </ol>
+    Halaman ini <b>tidak pernah mengirim transaksi sendiri</b>. MetaMask akan menampilkan tiap transaksi untuk kamu periksa dan setujui. Periksa <b>jumlah, penerima, dan alamat router</b> di layar MetaMask sebelum mengetuk Konfirmasi. Penerima TSLAc = alamat dompetmu sendiri.
+  </div>
+
+  <h2>1 · Hubungkan dompet</h2>
+  <p class="small">Buka halaman ini di <b>browser dalam aplikasi MetaMask</b> (ikon browser di MetaMask mobile). Penerima TSLAc otomatis = alamat yang terhubung.</p>
+  <button id="btnConnect">Hubungkan MetaMask</button>
+  <div class="card" id="walletBox" style="display:none">
+    <div class="row"><span>Alamat dompet</span><b class="mono" id="walletAddr">—</b></div>
+    <div class="row"><span>Jaringan</span><b id="chainName">—</b></div>
+    <div class="row"><span>Saldo ETH (gas)</span><b id="ethBal">—</b></div>
+    <div class="row"><span>Saldo USDC</span><b id="usdcBal">—</b></div>
+    <button class="ghost" id="btnBalance">Perbarui saldo</button>
+    <p class="small" id="fundNote">Dompet perlu: <b>1,00 USDC</b> + ETH untuk gas (perkiraan total gas ±0,0000034 ETH; siapkan <b>0,0005 ETH</b> sebagai buffer aman — total ±$1,85).</p>
+  </div>
+  <p class="small" id="noEth" style="display:none">window.ethereum tidak ditemukan. Buka halaman ini lewat <b>browser di aplikasi MetaMask</b> (bukan browser biasa / bukan Chrome).</p>
+
+  <h2>2 · Quote segar (wajib sebelum swap)</h2>
+  <div class="card">
+    <div class="row"><span>Pool TSLAc/USDC</span><b class="mono">0x7A33000372f3F028f074182CCb9d16cBEEfBF920</b></div>
+    <div class="row"><span>Router</span><b class="mono">0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418</b></div>
+    <div class="row"><span>Bayar</span><b>1,00 USDC (1.000.000)</b></div>
+    <div class="row"><span>Perkiraan terima</span><b id="qOut">—</b></div>
+    <div class="row"><span>Minimal terima (slippage 0,5%)</span><b id="qMin">—</b></div>
+    <div class="row"><span>Fee pool / tickSpacing</span><b id="qFee">—</b></div>
+    <div class="row"><span>Quote diperbarui</span><b id="qTime">—</b></div>
+    <div class="row"><span>Status quote</span><b id="qFresh">—</b></div>
+  </div>
+  <button class="ghost" id="btnQuote">Perbarui quote dari pool (on-chain)</button>
+  <p class="small">Quote dibaca langsung dari pool (slot0) di Base Mainnet. Harga bergerak — tombol Swap hanya aktif bila quote berumur &lt; 120 detik.</p>
+
+  <h2>3 · Langkah 1 — Approve USDC</h2>
+  <div class="card">
+    <div class="row"><span>To (kontrak)</span><b class="mono">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (USDC)</b></div>
+    <div class="row"><span>Value (ETH)</span><b>0</b></div>
+    <div class="row"><span>Spender (router)</span><b class="mono">0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418</b></div>
+    <div class="row"><span>Jumlah approve</span><b>1,00 USDC (1.000.000)</b></div>
+    <details><summary>Lihat data (calldata) approve</summary><p class="mono" id="approveData">—</p><button class="ghost" id="btnCopyApprove">Salin data approve</button></details>
+    <p class="small" id="approveStatus">Belum dikirim.</p>
+  </div>
+  <button id="btnApprove" disabled>Langkah 1 — Kirim Approve (1,00 USDC ke router)</button>
+
+  <h2>4 · Langkah 2 — Swap USDC → TSLAc</h2>
+  <div class="card">
+    <div class="row"><span>To (kontrak)</span><b class="mono">0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418 (Aero SwapRouter)</b></div>
+    <div class="row"><span>Value (ETH)</span><b>0</b></div>
+    <div class="row"><span>tokenIn → tokenOut</span><b>USDC → TSLAc</b></div>
+    <div class="row"><span>Jumlah masuk</span><b>1,00 USDC (1.000.000)</b></div>
+    <div class="row"><span>Minimal terima</span><b id="swapMin">—</b></div>
+    <div class="row"><span>Penerima TSLAc</span><b class="mono" id="swapRecipient">— (hubungkan dompet dulu)</b></div>
+    <div class="row"><span>Deadline</span><b id="swapDeadline">dihitung saat kamu mengetuk Swap (berlaku 600 dtk)</b></div>
+    <details><summary>Lihat data (calldata) swap</summary><p class="mono" id="swapData">—</p><button class="ghost" id="btnCopySwap">Salin data swap</button></details>
+    <p class="small" id="swapStatus">Belum dikirim.</p>
+  </div>
+  <button id="btnSwap" class="green" disabled>Langkah 2 — Kirim Swap (1,00 USDC → TSLAc)</button>
+  <p class="small">Tombol Swap aktif setelah: dompet terhubung + quote segar (&lt; 120 dtk) + Approve langkah 1 sudah dikirim. Deadline dihitung saat kamu mengetuk Swap (berlaku 600 detik). Bila transaksi revert karena harga bergerak, tidak ada USDC yang hilang selain gas.</p>
+
+  <h2>Setelah selesai</h2>
+  <p class="small">Cek transaksi di <a href="https://basescan.org" target="_blank" rel="noopener">Basescan</a> (tempel tx hash). Kirim tx hash + tangkapan layar ke chacha sebagai bukti. Batas keamanan StockScout: maks $1/swap, maks $5 total mainnet, slippage maks 1%.</p>
+  <p class="small">Nilai template terakhir (1 Des 2026 ~10:29 WIB, fee pool 158): perkiraan terima 0,00241863 TSLAc, minimal 0,00240653 TSLAc. Nilai ini HANYA contoh — quote segar di atas yang dipakai saat signing.</p>
+</div>
+
+<script>
+// ---------- Konstanta (sudah terverifikasi on-chain, 1 Des 2026) ----------
+const RPC_URL = 'https://mainnet.base.org';
+const CHAIN_ID = 8453;
+const USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+const TSLAC = '0xb2000000000000000000001e800a7f5189430cD0';
+const ROUTER = '0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418';
+const POOL = '0x7A33000372f3F028f074182CCb9d16cBEEfBF920';
+const AMOUNT_IN = 1000000n; // 1,00 USDC (6 desimal)
+const SLIPPAGE_BPS = 50;    // 0,5%
+const DEADLINE_SECONDS = 600;
+// Selector terverifikasi via viem (repo stockscout):
+const SEL_SLOT0 = '0x3850c7bd', SEL_FEE = '0xddca3f43', SEL_TICK = '0xd0c93a7c';
+const SEL_BALANCEOF = '0x70a08231';
+// Template terakhir (hanya contoh — quote segar wajib diperbarui):
+const TEMPLATE = { expectedOut: 241863n, minOut: 240653n, fee: 158, tickSpacing: 10 };
+
+let account = null, quote = null, quoteAt = 0, approveTxHash = null;
+
+// ---------- Encoder ABI (TANPA library; terverifikasi identik dengan viem) ----------
+// exactInputSingle = SATU tuple statis -> TIDAK ada offset 0x20 (sudah diuji vs viem).
+const addr32 = (a) => '0'.repeat(24) + a.replace(/^0x/, '').toLowerCase();
+const uint32 = (n) => BigInt(n).toString(16).padStart(64, '0');
+const int32 = (n) => (BigInt(n) < 0n ? (BigInt(2) ** BigInt(256) + BigInt(n)) : BigInt(n)).toString(16).padStart(64, '0');
+function encodeApprove(spender, amount) {
+  return '0x095ea7b3' + addr32(spender) + uint32(amount);
+}
+function encodeExactInputSingle(p) {
+  return '0xa026383e' + addr32(p.tokenIn) + addr32(p.tokenOut) + int32(p.tickSpacing) +
+    addr32(p.recipient) + uint32(p.deadline) + uint32(p.amountIn) +
+    uint32(p.amountOutMinimum) + uint32(p.sqrtPriceLimitX96);
+}
+
+// ---------- RPC helper ----------
+async function rpc(method, params) {
+  const r = await fetch(RPC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message || 'RPC error');
+  return j.result;
+}
+async function ethCall(to, data) {
+  return rpc('eth_call', [{ to, data }, 'latest']);
+}
+
+// ---------- Quote dari slot0 (rumus SAMA PERSIS dengan src/execute/quote.ts) ----------
+async function refreshQuote() {
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  try {
+    const [s0, feeHex, tickHex] = await Promise.all([
+      ethCall(POOL, SEL_SLOT0), ethCall(POOL, SEL_FEE), ethCall(POOL, SEL_TICK),
+    ]);
+    const sp = BigInt('0x' + s0.slice(2, 66));
+    const fee = parseInt(feeHex.slice(-8), 16);
+    let tickSpacing = parseInt(tickHex.slice(-8), 16);
+    if (tickSpacing >= 0x800000) tickSpacing -= 0x1000000;
+    const Q96 = 2n ** 96n;
+    const rawScaled = (sp * sp * 10n ** 18n) / (Q96 * Q96);
+    const raw = Number(rawScaled) / 1e18;
+    const inIsToken0 = USDC.toLowerCase() < TSLAC.toLowerCase();
+    const priceOutPerIn = inIsToken0 ? raw * 10 ** (6 - 8) : (1 / raw) * 10 ** (6 - 8);
+    const amountOut = (AMOUNT_IN * BigInt(Math.floor(priceOutPerIn * 1e12)) * BigInt(10 ** 8)) /
+      (BigInt(10 ** 6) * 1000000000000n);
+    const feeBps = Math.round((fee / 1000000) * 10000);
+    const afterFee = (amountOut * BigInt(10000 - Math.min(feeBps, 10000))) / 10000n;
+    const minOut = (afterFee * BigInt(10000 - SLIPPAGE_BPS)) / 10000n;
+    quote = { expectedOut: afterFee, minOut, fee, tickSpacing };
+    quoteAt = Date.now();
+    renderQuote(false);
+    set('qFresh', 'SEGAR — bisa dipakai untuk Swap');
+  } catch (e) {
+    // Fallback ke template bila RPC gagal — DITANDAI jelas sebagai template.
+    quote = { expectedOut: TEMPLATE.expectedOut, minOut: TEMPLATE.minOut, fee: TEMPLATE.fee, tickSpacing: TEMPLATE.tickSpacing };
+    quoteAt = 0;
+    renderQuote(true);
+    document.getElementById('qFresh').textContent = 'TEMPLATE (RPC gagal: ' + (e && e.message ? e.message : e) + ') — wajib ketuk "Perbarui quote" sampai SEGAR sebelum Swap.';
+  }
+  updateButtons();
+}
+function renderQuote(isTemplate) {
+  const fmt = (v) => (Number(v) / 1e8).toFixed(8) + ' TSLAc';
+  document.getElementById('qOut').textContent = fmt(quote.expectedOut) + (isTemplate ? ' (template)' : '');
+  document.getElementById('qMin').textContent = fmt(quote.minOut) + (isTemplate ? ' (template)' : '');
+  document.getElementById('qFee').textContent = quote.fee + ' / ' + quote.tickSpacing;
+  document.getElementById('qTime').textContent = isTemplate ? 'template 1 Des 2026 ~10:29 WIB' : new Date(quoteAt).toLocaleTimeString('id-ID');
+  document.getElementById('swapMin').textContent = fmt(quote.minOut);
+  updateSwapDataPreview();
+}
+function quoteAgeSec() { return quoteAt ? Math.floor((Date.now() - quoteAt) / 1000) : 99999; }
+function quoteIsFresh() { return quoteAt > 0 && quoteAgeSec() < 120; }
+
+function updateSwapDataPreview() {
+  if (!account || !quote) { document.getElementById('swapData').textContent = '— (hubungkan dompet + perbarui quote dulu)'; return; }
+  const deadline = BigInt(Math.floor(Date.now() / 1000) + DEADLINE_SECONDS);
+  const data = encodeExactInputSingle({ tokenIn: USDC, tokenOut: TSLAC, tickSpacing: quote.tickSpacing,
+    recipient: account, deadline, amountIn: AMOUNT_IN, amountOutMinimum: quote.minOut, sqrtPriceLimitX96: 0n });
+  document.getElementById('swapData').textContent = data + '\n(deadline contoh: ' + deadline.toString() + ' — deadline ASLI dihitung ulang saat kamu mengetuk Swap)';
+}
+function updateButtons() {
+  const hasEth = typeof window.ethereum !== 'undefined';
+  document.getElementById('btnApprove').disabled = !(account && hasEth);
+  document.getElementById('btnSwap').disabled = !(account && hasEth && quoteIsFresh() && approveTxHash);
+  const noEth = document.getElementById('noEth');
+  if (!hasEth) noEth.style.display = 'block';
+}
+
+// ---------- Dompet ----------
+async function connect() {
+  if (typeof window.ethereum === 'undefined') { document.getElementById('noEth').style.display = 'block'; return; }
+  const accs = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  account = accs[0];
+  document.getElementById('walletBox').style.display = 'block';
+  document.getElementById('walletAddr').textContent = account;
+  document.getElementById('swapRecipient').textContent = account;
+  const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+  document.getElementById('chainName').textContent =
+    parseInt(chainId, 16) === CHAIN_ID ? 'Base Mainnet (8453) ✅' :
+    '⚠️ BUKAN Base Mainnet (chainId ' + parseInt(chainId, 16) + ') — pindah jaringan ke Base dulu!';
+  document.getElementById('approveData').textContent = encodeApprove(ROUTER, AMOUNT_IN);
+  await refreshBalance();
+  updateSwapDataPreview();
+  updateButtons();
+}
+async function refreshBalance() {
+  if (!account) return;
+  try {
+    const ethHex = await rpc('eth_getBalance', [account, 'latest']);
+    document.getElementById('ethBal').textContent = (Number(BigInt(ethHex)) / 1e18).toFixed(6) + ' ETH';
+    const balData = SEL_BALANCEOF + addr32(account);
+    const usdcHex = await ethCall(USDC, balData);
+    document.getElementById('usdcBal').textContent = (Number(BigInt(usdcHex)) / 1e6).toFixed(2) + ' USDC';
+  } catch (e) {
+    document.getElementById('ethBal').textContent = 'gagal dibaca (' + (e && e.message ? e.message : e) + ')';
+  }
+}
+
+// ---------- Kirim transaksi (hanya saat pengguna mengetuk; MetaMask minta konfirmasi) ----------
+async function sendTx(tx) {
+  return window.ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
+}
+document.getElementById('btnConnect').addEventListener('click', connect);
+document.getElementById('btnBalance').addEventListener('click', refreshBalance);
+document.getElementById('btnQuote').addEventListener('click', refreshQuote);
+document.getElementById('btnCopyApprove').addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('approveData').textContent);
+});
+document.getElementById('btnCopySwap').addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('swapData').textContent);
+});
+document.getElementById('btnApprove').addEventListener('click', async () => {
+  const st = document.getElementById('approveStatus');
+  try {
+    st.textContent = 'Menunggu konfirmasi di MetaMask…';
+    const hash = await sendTx({ from: account, to: USDC, value: '0x0', data: encodeApprove(ROUTER, AMOUNT_IN) });
+    approveTxHash = hash;
+    st.innerHTML = 'Approve terkirim: <a href="https://basescan.org/tx/' + hash + '" target="_blank" rel="noopener">' + hash + '</a> — tunggu konfirmasi (±20 dtk), lalu lanjut Langkah 2.';
+    updateButtons();
+  } catch (e) {
+    st.textContent = 'Approve dibatalkan/gagal: ' + (e && e.message ? e.message : e);
+  }
+});
+document.getElementById('btnSwap').addEventListener('click', async () => {
+  const st = document.getElementById('swapStatus');
+  if (!quoteIsFresh()) { st.textContent = 'Quote sudah lebih dari 120 detik — ketuk "Perbarui quote" dulu.'; updateButtons(); return; }
+  try {
+    const deadline = BigInt(Math.floor(Date.now() / 1000) + DEADLINE_SECONDS);
+    const data = encodeExactInputSingle({ tokenIn: USDC, tokenOut: TSLAC, tickSpacing: quote.tickSpacing,
+      recipient: account, deadline, amountIn: AMOUNT_IN, amountOutMinimum: quote.minOut, sqrtPriceLimitX96: 0n });
+    document.getElementById('swapData').textContent = data;
+    document.getElementById('swapDeadline').textContent = new Date(Number(deadline) * 1000).toLocaleString('id-ID') + ' (unix ' + deadline.toString() + ')';
+    st.textContent = 'Menunggu konfirmasi di MetaMask… Periksa: penerima = alamatmu, jumlah = 1,00 USDC, router = 0x9Ee3…D418.';
+    const hash = await sendTx({ from: account, to: ROUTER, value: '0x0', data });
+    st.innerHTML = 'Swap terkirim: <a href="https://basescan.org/tx/' + hash + '" target="_blank" rel="noopener">' + hash + '</a> — cek di Basescan; kirim hash + screenshot ke chacha sebagai bukti.';
+  } catch (e) {
+    st.textContent = 'Swap dibatalkan/gagal: ' + (e && e.message ? e.message : e);
+  }
+});
+
+// Muat quote segar saat halaman dibuka (bila RPC bisa dijangkau).
+refreshQuote();
+// Perbarui status kesegaran tiap 10 detik (tombol Swap mati bila quote kedaluwarsa).
+setInterval(() => {
+  if (quoteAt) {
+    const age = quoteAgeSec();
+    document.getElementById('qFresh').textContent = age < 120 ? 'SEGAR (' + age + ' dtk) — bisa dipakai untuk Swap' : 'KEDALUWARSA (' + age + ' dtk) — ketuk "Perbarui quote" dulu.';
+    updateButtons();
+  }
+}, 10000);
+</script>
+</body>
+</html>
