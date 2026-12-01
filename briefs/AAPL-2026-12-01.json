@@ -2,12 +2,12 @@
   "ticker": "AAPL",
   "symbol": "AAPLc",
   "name": "Apple Inc.",
-  "generatedAt": "2026-12-01T02:24:13.060Z",
-  "generatedAtWib": "01 Des 2026, 09.24",
+  "generatedAt": "2026-12-01T03:13:53.719Z",
+  "generatedAtWib": "01 Des 2026, 10.13",
   "nav": {
     "used": 354.89649759,
     "source": "api",
-    "ageHours": 8.53973888888889,
+    "ageHours": 9.367699722222222,
     "api": 354.89649759,
     "onChain": 354.89649759
   },
@@ -18,10 +18,11 @@
     {
       "venue": "Aerodrome Slipstream (utama)",
       "pool": "0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6",
-      "priceUsd": 354.49595414599764,
-      "premiumPct": -0.11286204477146315,
-      "fee": 275,
-      "tvlUsd": 424590.64832657,
+      "priceUsd": 354.15154593103136,
+      "premiumPct": -0.20990673732409643,
+      "fee": 216,
+      "tickSpacing": 10,
+      "tvlUsd": 427531.55489908555,
       "score": {
         "navGap": 40,
         "liquidity": 20,
@@ -37,10 +38,11 @@
   "best": {
     "venue": "Aerodrome Slipstream (utama)",
     "pool": "0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6",
-    "priceUsd": 354.49595414599764,
-    "premiumPct": -0.11286204477146315,
-    "fee": 275,
-    "tvlUsd": 424590.64832657,
+    "priceUsd": 354.15154593103136,
+    "premiumPct": -0.20990673732409643,
+    "fee": 216,
+    "tickSpacing": 10,
+    "tvlUsd": 427531.55489908555,
     "score": {
       "navGap": 40,
       "liquidity": 20,
@@ -52,7 +54,7 @@
     "recommendation": "BELI",
     "reason": "Harga di bawah/sama NAV — beli lebih murah dari nilai sahamnya."
   },
-  "narration": "Rekomendasi BELI dengan skor 99.8/100 ini muncul karena harga AAPLc di Aerodrome Slipstream sebesar $354.50 sedang diskon 0.113% di bawah NAV Chainlink senilai $354.90 (umur 8.5 jam). Secara teknis, diskon ini memungkinkan pembeli mendapatkan eksposur terhadap saham AAPL dengan multiplier 1.0005 pada harga yang lebih murah daripada nilai aset bersihnya. Meski didukung likuiditas pool sebesar $424,591, pengguna perlu tetap mewaspadai risiko *price lag* atau perubahan harga pasar yang bisa terjadi sebelum data NAV diperbarui kembali.",
+  "narration": "Rekomendasi BELI (skor 99.8/100) masuk akal karena harga AAPLc di Aerodrome Slipstream sebesar $354.15 mencerminkan diskon 0.210% di bawah NAV Chainlink senilai $354.90. Bagi pembeli, diskon ini berarti kamu bisa mendapatkan eksposur AAPL (Apple Inc.) lebih murah dari nilai underlying aslinya, apalagi setiap token memiliki multiplier 1.0005 saham. Namun, satu risiko yang perlu diwaspadai adalah umur data NAV yang sudah 9.4 jam serta batasan likuiditas pool sebesar $427,532 yang bisa memengaruhi harga saat transaksi dilakukan.",
   "narrationSource": "gemini-3-flash-preview",
   "premiumCostPer1Usd": 0
 }

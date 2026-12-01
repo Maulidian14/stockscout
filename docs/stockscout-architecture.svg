@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="758" fill="none" stroke="#e2e8f0" stroke-width="2" rx="12"/>
+
+  <!-- Title -->
+  <text x="600" y="46" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">StockScout — Arsitektur</text>
+  <text x="600" y="74" text-anchor="middle" font-size="14" fill="#64748b">Agen AI pencari saham tokenisasi termurah di Base · Base Stocks Maxxing (Agentic Stock Finance)</text>
+
+  <!-- ============ SOURCES ============ -->
+  <text x="40" y="118" font-size="13" font-weight="700" fill="#64748b" letter-spacing="1">SUMBER DATA (publik, tanpa key)</text>
+  <g>
+    <rect x="40" y="130" width="250" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="165" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Tokenized Stocks API</text>
+    <text x="165" y="176" text-anchor="middle" font-size="12" fill="#475569">Coinbase · NAV + daftar 435 token</text>
+  </g>
+  <g>
+    <rect x="40" y="206" width="250" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="165" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Base Mainnet RPC</text>
+    <text x="165" y="252" text-anchor="middle" font-size="12" fill="#475569">viem · read-only · tanpa signing</text>
+  </g>
+  <g>
+    <rect x="40" y="282" width="250" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="165" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Chainlink NAV Feed</text>
+    <text x="165" y="328" text-anchor="middle" font-size="12" fill="#475569">on-chain · verifikasi silang NAV</text>
+  </g>
+  <g>
+    <rect x="40" y="358" width="250" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="165" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Aerodrome Slipstream</text>
+    <text x="165" y="404" text-anchor="middle" font-size="12" fill="#475569">pool CL · slot0 → harga DEX</text>
+  </g>
+
+  <!-- arrows sources -> M0 -->
+  <line x1="290" y1="162" x2="340" y2="162" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="238" x2="340" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="314" x2="340" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="390" x2="340" y2="330" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ M0 ============ -->
+  <g>
+    <rect x="340" y="130" width="240" height="220" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <text x="460" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">M0 — Data</text>
+    <text x="460" y="184" text-anchor="middle" font-size="12" fill="#475569">bandingkanToken(ticker)</text>
+    <line x1="360" y1="196" x2="560" y2="196" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="360" y="220" font-size="12.5" fill="#334155">• NAV (API + feed on-chain)</text>
+    <text x="360" y="242" font-size="12.5" fill="#334155">• Harga DEX per venue (slot0)</text>
+    <text x="360" y="264" font-size="12.5" fill="#334155">• Premium / diskon vs NAV</text>
+    <text x="360" y="286" font-size="12.5" fill="#334155">• Multiplier + umur NAV</text>
+    <text x="360" y="308" font-size="12.5" fill="#334155">• Venue termurah</text>
+    <text x="460" y="336" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">✓ SELESAI 1 Des 2026</text>
+  </g>
+
+  <!-- arrow M0 -> M1 -->
+  <line x1="580" y1="240" x2="630" y2="240" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- ============ M1 ============ -->
+  <g>
+    <rect x="630" y="130" width="240" height="220" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <text x="750" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">M1 — Research</text>
+    <text x="750" y="184" text-anchor="middle" font-size="12" fill="#475569">skor deterministik 0–100</text>
+    <line x1="650" y1="196" x2="850" y2="196" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="650" y="220" font-size="12.5" fill="#334155">• Gap NAV–harga … 40</text>
+    <text x="650" y="242" font-size="12.5" fill="#334155">• Likuiditas / TVL … 20</text>
+    <text x="650" y="264" font-size="12.5" fill="#334155">• Multiplier … 15</text>
+    <text x="650" y="286" font-size="12.5" fill="#334155">• Kesegaran NAV … 15</text>
+    <text x="650" y="308" font-size="12.5" fill="#334155">• Status paused … 10</text>
+    <text x="750" y="336" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">✓ SELESAI 1 Des 2026</text>
+  </g>
+  <!-- narration note under M1 -->
+  <g>
+    <rect x="630" y="362" width="240" height="52" rx="10" fill="#fefce8" stroke="#facc15" stroke-width="1.5"/>
+    <text x="750" y="384" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Narasi Gemini (free-tier)</text>
+    <text x="750" y="402" text-anchor="middle" font-size="11.5" fill="#713f12">prosa saja — angka tetap deterministik</text>
+  </g>
+  <line x1="750" y1="350" x2="750" y2="362" stroke="#facc15" stroke-width="2"/>
+
+  <!-- arrow M1 -> M2 -->
+  <line x1="870" y1="240" x2="920" y2="240" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- ============ M2 ============ -->
+  <g>
+    <rect x="920" y="130" width="240" height="220" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <text x="1040" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">M2 — Execution</text>
+    <text x="1040" y="184" text-anchor="middle" font-size="12" fill="#475569">propose → approve → swap</text>
+    <line x1="940" y1="196" x2="1140" y2="196" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="940" y="220" font-size="12.5" fill="#334155">• Proposal trade (dry-run)</text>
+    <text x="940" y="242" font-size="12.5" fill="#334155">• Persetujuan eksplisit user</text>
+    <text x="940" y="264" font-size="12.5" fill="#334155">• Approve + exactInputSingle</text>
+    <text x="940" y="286" font-size="12.5" fill="#334155">• EOA, tanpa kontrak custom</text>
+    <text x="940" y="308" font-size="12.5" fill="#334155">• Receipt + link Basescan</text>
+    <text x="1040" y="336" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">✓ KODE SELESAI · ROUTER ✓</text>
+  </g>
+
+  <!-- ============ ROUTER VALIDATION (highlight) ============ -->
+  <g>
+    <rect x="340" y="440" width="820" height="145" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+    <text x="750" y="466" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">Validasi router mainnet — TERVVALIDASI 1 Des 2026 (dry-run eth_call, tanpa dana)</text>
+    <text x="360" y="490" font-size="13" fill="#065f46">✓ <tspan font-weight="700">Aero SwapRouter 0x9Ee3…</tspan> — exactInputSingle $1 → 0,0024193 TSLAc (≥ min 0,00240759).</text>
+    <text x="360" y="510" font-size="13" fill="#065f46">Factory BARU 0x9CB2… · membaca poolImplementation() dari factory saat runtime.</text>
+    <text x="360" y="530" font-size="13" fill="#991b1b">✗ <tspan font-weight="700">UniversalRouter lama 0x6Cb4…</tspan> — TERBUKTI TIDAK BISA meroute pool factory baru.</text>
+    <text x="360" y="550" font-size="13" fill="#991b1b">computePoolAddress memakai factory lama 0x5e7B… (immutable); dry-run execute REVERT.</text>
+    <text x="360" y="570" font-size="12" fill="#475569">Penyebab: merger Aerodrome + Velodrome → Aero (21 Okt 2026). Daftar: app.aero.xyz/docs/security/</text>
+  </g>
+  <!-- arrow M2 -> router box -->
+  <line x1="1040" y1="350" x2="1040" y2="440" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- ============ HUMAN GATE ============ -->
+  <g>
+    <rect x="340" y="600" width="820" height="60" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="750" y="624" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">⛔ HUMAN-IN-THE-LOOP — tidak ada eksekusi tanpa persetujuan eksplisit pengguna</text>
+    <text x="750" y="646" text-anchor="middle" font-size="12.5" fill="#7f1d1d">Batas di-hardcode: maks $1,00/swap · maks $5,00 total · slippage maks 1% · deadline 600 dtk · TUNGGU ditolak</text>
+  </g>
+  <!-- arrow router -> gate -->
+  <line x1="750" y1="585" x2="750" y2="600" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- ============ OUTPUTS ============ -->
+  <text x="40" y="678" font-size="13" font-weight="700" fill="#64748b" letter-spacing="1">OUTPUT (M3–M5)</text>
+  <g>
+    <rect x="40" y="690" width="250" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="165" y="713" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">UI Dashboard (Next.js)</text>
+    <text x="165" y="731" text-anchor="middle" font-size="11.5" fill="#475569">Vercel · data live · wagmi</text>
+  </g>
+  <g>
+    <rect x="310" y="690" width="250" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="435" y="713" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">Brief riset 1 halaman</text>
+    <text x="435" y="731" text-anchor="middle" font-size="11.5" fill="#475569">Markdown + JSON · briefs/</text>
+  </g>
+  <g>
+    <rect x="580" y="690" width="250" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="705" y="713" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">Thread X harian</text>
+    <text x="705" y="731" text-anchor="middle" font-size="11.5" fill="#475569">build-in-public · 2×/hari</text>
+  </g>
+  <g>
+    <rect x="850" y="690" width="310" height="52" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+    <text x="1005" y="713" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">Bukti on-chain (Basescan)</text>
+    <text x="1005" y="731" text-anchor="middle" font-size="11.5" fill="#475569">tx swap mikro + receipt · traction 50%</text>
+  </g>
+  <!-- arrows gate -> outputs -->
+  <line x1="460" y1="660" x2="165" y2="690" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="560" y1="660" x2="435" y2="690" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="700" y1="660" x2="705" y2="690" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="900" y1="660" x2="1005" y2="690" stroke="#059669" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+  <text x="600" y="758" text-anchor="middle" font-size="11" fill="#94a3b8">StockScout · github.com/Maulidian14/stockscout · Diagram orisinal — dibuat untuk Base Stocks Maxxing, 1 Des 2026</text>
+</svg>

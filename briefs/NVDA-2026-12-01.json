@@ -2,57 +2,59 @@
   "ticker": "NVDA",
   "symbol": "NVDAc",
   "name": "NVIDIA Corporation",
-  "generatedAt": "2026-12-01T02:23:56.936Z",
-  "generatedAtWib": "01 Des 2026, 09.23",
+  "generatedAt": "2026-12-01T03:13:41.753Z",
+  "generatedAtWib": "01 Des 2026, 10.13",
   "nav": {
-    "used": 152.11278349,
+    "used": 154.43038461,
     "source": "api",
-    "ageHours": 2.8360933333333334,
-    "api": 152.11278349,
-    "onChain": 152.11278349
+    "ageHours": 0.3299313888888889,
+    "api": 154.43038461,
+    "onChain": 154.43038461
   },
   "multiplier": 1.0005379395763694,
-  "totalSupply": 73248.69727411,
+  "totalSupply": 73222.71125305,
   "pausedFeatures": [],
   "venues": [
     {
       "venue": "Aerodrome Slipstream (utama)",
       "pool": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
-      "priceUsd": 152.88555001362187,
-      "premiumPct": 0.5080220780212535,
-      "fee": 338,
-      "tvlUsd": 2112914.184635794,
+      "priceUsd": 154.4194452763892,
+      "premiumPct": -0.007083666623261414,
+      "fee": 218,
+      "tickSpacing": 10,
+      "tvlUsd": 2074339.87609265,
       "score": {
-        "navGap": 19.89303895971662,
+        "navGap": 40,
         "liquidity": 20,
         "multiplier": 14.838618127089184,
         "navFreshness": 15,
         "paused": 10,
-        "total": 79.7316570868058
+        "total": 99.83861812708918
       },
-      "recommendation": "PERTIMBANGKAN",
-      "reason": "Premium 0.51% di atas NAV — masih bisa dibeli, tapi tunggu harga mendekati NAV bila tidak buru-buru."
+      "recommendation": "BELI",
+      "reason": "Harga di bawah/sama NAV — beli lebih murah dari nilai sahamnya."
     }
   ],
   "best": {
     "venue": "Aerodrome Slipstream (utama)",
     "pool": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
-    "priceUsd": 152.88555001362187,
-    "premiumPct": 0.5080220780212535,
-    "fee": 338,
-    "tvlUsd": 2112914.184635794,
+    "priceUsd": 154.4194452763892,
+    "premiumPct": -0.007083666623261414,
+    "fee": 218,
+    "tickSpacing": 10,
+    "tvlUsd": 2074339.87609265,
     "score": {
-      "navGap": 19.89303895971662,
+      "navGap": 40,
       "liquidity": 20,
       "multiplier": 14.838618127089184,
       "navFreshness": 15,
       "paused": 10,
-      "total": 79.7316570868058
+      "total": 99.83861812708918
     },
-    "recommendation": "PERTIMBANGKAN",
-    "reason": "Premium 0.51% di atas NAV — masih bisa dibeli, tapi tunggu harga mendekati NAV bila tidak buru-buru."
+    "recommendation": "BELI",
+    "reason": "Harga di bawah/sama NAV — beli lebih murah dari nilai sahamnya."
   },
-  "narration": "Token NVDAc saat ini berstatus PERTIMBANGKAN (skor 79.7/100) karena harga di Aerodrome Slipstream sebesar $152.89 mencatatkan premium +0.508% di atas NAV $152.11 (umur 2.8 jam). Premium 0.51% ini menandakan harga beli sedikit lebih mahal dari nilai saham aslinya, sehingga aset masih bisa dibeli namun disarankan menunggu harga mendekati NAV jika tidak buru-buru. Dengan multiplier 1.0005 dan likuiditas pool $2,112,914, risiko yang perlu diwaspadai adalah volatilitas di bursa terdesentralisasi yang sewaktu-waktu bisa memperlebar selisih harga token dengan nilai aset dasarnya secara tiba-tiba.",
+  "narration": "Token NVDAc mendapat skor BELI (99.8/100) karena harga $154.42 di Aerodrome Slipstream saat ini berada di bawah NAV Chainlink sebesar $154.43, memberikan peluang diskon 0.007%. Diskon ini, ditambah multiplier 1.0005, memungkinkan pembeli mendapatkan nilai aset yang sedikit lebih tinggi daripada harga yang dibayarkan di pasar on-chain. Walaupun likuiditas pool cukup dalam di angka $2,074,340, risiko teknis terkait umur NAV yang sudah 0.3 jam harus tetap diwaspadai jika terjadi pergerakan harga saham NVIDIA yang tiba-tiba. Brief ini berfungsi sebagai alat riset data on-chain dan bukan merupakan saran finansial untuk mengambil keputusan investasi.",
   "narrationSource": "gemini-3-flash-preview",
-  "premiumCostPer1Usd": 0.005080220780212535
+  "premiumCostPer1Usd": 0
 }
