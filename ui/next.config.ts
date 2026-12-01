@@ -13,9 +13,6 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   turbopack: {
-    // Akar workspace = direktori ui/ (hindari peringatan lockfile ganda:
-    // ada package-lock.json di repo root dan di ui/).
-    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
