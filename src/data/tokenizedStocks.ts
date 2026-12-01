@@ -28,9 +28,26 @@ interface ListResponse {
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { accept: 'application/json' } });
-  if (!res.ok) throw new Error(`Tokenized Stocks API ${res.status} untuk ${url}`);
-  return (await res.json()) as T;
+  // Node fetch (undici) kadang putus di tengah via egress proxy
+  // (UND_ERR_SOCKET) — retry sampai 3x dengan backoff. Header
+  // 'Connection: close' menghindari reuse koneksi keep-alive yang mati.
+  let lastErr: Error | undefined;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { accept: 'application/json', connection: 'close' },
+      });
+      if (!res.ok) throw new Error(`Tokenized Stocks API ${res.status} untuk ${url}`);
+      return (await res.json()) as T;
+    } catch (e) {
+      lastErr = e as Error;
+      const isNetwork = /fetch failed|UND_ERR|socket|ECONNRESET|ETIMEDOUT/i.test((e as Error).message) ||
+        /UND_ERR|ECONNRESET|ETIMEDOUT/.test(String((e as Error).cause?.code ?? ''));
+      if (!isNetwork || attempt === 2) throw e;
+      await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+    }
+  }
+  throw lastErr ?? new Error(`fetchJson gagal untuk ${url}`);
 }
 
 /** Ambil SEMUA token (paginasi penuh, 435 token per 1 Des 2026). */
@@ -50,13 +67,24 @@ export async function listAllTokens(): Promise<B20Token[]> {
   return all;
 }
 
-/** Cari token berdasarkan ticker saham (mis. "TSLA" -> TSLAc). */
+/** Cari token berdasarkan ticker saham (mis. "TSLA" -> TSLAc). Berhenti begitu ketemu (hemat halaman). */
 export async function getTokenByTicker(ticker: string): Promise<B20Token | undefined> {
-  const all = await listAllTokens();
   const t = ticker.toUpperCase();
-  return all.find(
-    (tok) => tok.symbol.toUpperCase() === `${t}C` || tok.symbol.toUpperCase() === t,
-  );
+  let pageToken: string | undefined;
+  let guard = 0;
+  do {
+    const url = pageToken
+      ? `${TOKENIZED_STOCKS_API}?page_token=${encodeURIComponent(pageToken)}`
+      : TOKENIZED_STOCKS_API;
+    const page = await fetchJson<ListResponse>(url);
+    const found = page.tokens.find(
+      (tok) => tok.symbol.toUpperCase() === `${t}C` || tok.symbol.toUpperCase() === t,
+    );
+    if (found) return found;
+    pageToken = page.next_page_token;
+    guard += 1;
+  } while (pageToken && guard < 20);
+  return undefined;
 }
 
 /** Peta contract_address -> alamat feed Chainlink NAV (endpoint /nav-feeds). */

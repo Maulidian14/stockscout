@@ -1,16 +1,21 @@
 {
   "name": "stockscout",
   "version": "0.1.0",
-  "description": "StockScout — AI agent that compares tokenized stocks on Base (NAV vs DEX price) and executes micro-trades with user approval. Base Stocks Maxxing, Agentic Stock Finance track.",
+  "description": "StockScout \u2014 AI agent that compares tokenized stocks on Base (NAV vs DEX price) and executes micro-trades with user approval. Base Stocks Maxxing, Agentic Stock Finance track.",
   "private": false,
   "type": "module",
   "scripts": {
     "compare": "tsx src/cli/compare.ts",
     "research": "tsx src/cli/research.ts",
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "propose": "tsx src/cli/propose.ts",
+    "execute": "tsx src/cli/execute.ts",
+    "test-swap-sepolia": "tsx src/cli/test-swap-sepolia.ts",
+    "dryrun-mainnet": "tsx src/cli/dryrun-mainnet.ts"
   },
   "dependencies": {
+    "dotenv": "^17.0.0",
     "viem": "^2.58.8"
   },
   "devDependencies": {
