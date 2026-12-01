@@ -7,8 +7,10 @@
  * (slippage), router, pool. Proposal ini yang ditampilkan ke pengguna untuk
  * disetujui sebelum eksekusi. TIDAK ada transaksi yang dibuat di sini.
  *
- * Router produksi (mainnet): Aerodrome UniversalRouter — MASIH harus
- * divalidasi via dry-run (src/cli/dryrun-mainnet.ts) sebelum eksekusi nyata.
+ * Router produksi (mainnet): Aero SwapRouter (0x9Ee3...) — TERVVALIDASI
+ * via dry-run eth_call 1 Des 2026 (exactInputSingle $1 tidak revert,
+ * amountOut 0,0024193 TSLAc). UniversalRouter LAMA TIDAK BISA dipakai
+ * (terbukti: dry-run REVERT + sumbernya memakai factory lama).
  */
 import { parseUnits, formatUnits } from 'viem';
 import { base } from 'viem/chains';
@@ -17,7 +19,7 @@ import { buildBrief } from '../research/brief.js';
 import { quoteFromSlot0 } from './quote.js';
 import {
   EXECUTION_LIMITS,
-  AERODROME_UNIVERSAL_ROUTER,
+  AERO_SWAP_ROUTER,
   type ChainExecutionConfig,
 } from './chains.js';
 import type { SwapParams } from './swap.js';
@@ -43,6 +45,8 @@ export interface TradeProposal {
   amountOutMinimum: bigint;
   amountOutMinimumDisplay: string;
   fee: number;
+  /** tickSpacing pool (kunci path Slipstream untuk SwapRouter). */
+  tickSpacing: number;
   slippageBps: number;
   quoteMethod: string;
   navUsd: number;
@@ -94,9 +98,10 @@ export async function proposeTrade(
     amountInDisplay = `${tokens.toFixed(6)} ${tracked.symbol} (~$${amountUsd.toFixed(2)})`;
   }
 
-  // Quote dari slot0 pool (mainnet). Router = Aerodrome UniversalRouter
-  // (routing berdasarkan alamat pool; validasi via dry-run sebelum eksekusi).
+  // Quote dari slot0 pool (mainnet). Router = Aero SwapRouter (tervalidasi
+  // 1 Des 2026). Path memakai tickSpacing pool (10), BUKAN fee.
   const fee = best.fee;
+  const tickSpacing = best.tickSpacing;
   const quote = await quoteFromSlot0(
     base,
     best.pool,
@@ -117,9 +122,9 @@ export async function proposeTrade(
     direction,
     venue: best.venue,
     pool: best.pool,
-    router: AERODROME_UNIVERSAL_ROUTER,
+    router: AERO_SWAP_ROUTER,
     routerNote:
-      'Aerodrome UniversalRouter — BELUM divalidasi via dry-run untuk pool factory baru (0x9cb22058...). Eksekusi mainnet DIBLOKIR sampai dry-run lolos.',
+      'Aero SwapRouter (0x9Ee3...) — TERVVALIDASI via dry-run eth_call 1 Des 2026 (exactInputSingle $1 -> 0,0024193 TSLAc). UniversalRouter lama TIDAK BISA dipakai untuk pool ini.',
     tokenIn,
     tokenOut,
     tokenInSymbol,
@@ -132,6 +137,7 @@ export async function proposeTrade(
     amountOutMinimum: quote.amountOutMinimum,
     amountOutMinimumDisplay: minOutDisplay,
     fee,
+    tickSpacing,
     slippageBps,
     quoteMethod: quote.method,
     navUsd: brief.nav.used,
@@ -155,6 +161,7 @@ export function toSwapParams(p: TradeProposal): SwapParams {
     tokenInDecimals: p.direction === 'BUY' ? 6 : 8,
     tokenOutDecimals: p.direction === 'BUY' ? 8 : 6,
     fee: p.fee,
+    tickSpacing: p.tickSpacing,
     amountIn: p.amountIn,
     amountOutMinimum: p.amountOutMinimum,
     violations: p.violations,
@@ -169,7 +176,7 @@ export function formatProposal(p: TradeProposal): string {
   l.push(`Venue: ${p.venue} | Pool: ${p.pool}`);
   l.push(`Router: ${p.router} (${p.routerNote})`);
   l.push(`Jual: ${p.amountInDisplay} (${p.tokenInSymbol}) -> Beli: ${p.expectedOutDisplay} (min. ${p.amountOutMinimumDisplay} setelah slippage ${p.slippageBps / 100}%)`);
-  l.push(`Fee pool: ${p.fee} | Quote: ${p.quoteMethod} | Deadline: ${p.deadlineSeconds} detik`);
+  l.push(`Fee pool: ${p.fee} (dinamis) | tickSpacing: ${p.tickSpacing} | Quote: ${p.quoteMethod} | Deadline: ${p.deadlineSeconds} detik`);
   if (p.violations.length) {
     l.push('PERINGATAN:');
     for (const v of p.violations) l.push(`  - ${v}`);

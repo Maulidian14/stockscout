@@ -55,6 +55,7 @@ export async function buildBrief(ticker: string): Promise<ResearchBrief> {
       priceUsd: v.priceUsd,
       premiumPct: v.premiumPct,
       fee: v.fee,
+      tickSpacing: v.tickSpacing,
       tvlUsd: bal.tvlUsd,
       score,
       recommendation: rec.recommendation,

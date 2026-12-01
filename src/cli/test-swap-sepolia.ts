@@ -88,6 +88,7 @@ async function main() {
     tokenInDecimals: 18,
     tokenOutDecimals: 6,
     fee,
+    tickSpacing: 10, // pool fee-500 Uniswap tickSpacing 10; tidak dipakai di jalur Uniswap (hanya fee), tapi wajib di SwapParams.
     amountIn,
     amountOutMinimum: quote.amountOutMinimum,
     violations: [],

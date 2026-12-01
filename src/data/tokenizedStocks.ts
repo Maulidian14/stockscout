@@ -41,8 +41,9 @@ async function fetchJson<T>(url: string): Promise<T> {
       return (await res.json()) as T;
     } catch (e) {
       lastErr = e as Error;
+      const cause = (e as Error).cause as { code?: string } | undefined;
       const isNetwork = /fetch failed|UND_ERR|socket|ECONNRESET|ETIMEDOUT/i.test((e as Error).message) ||
-        /UND_ERR|ECONNRESET|ETIMEDOUT/.test(String((e as Error).cause?.code ?? ''));
+        /UND_ERR|ECONNRESET|ETIMEDOUT/.test(String(cause?.code ?? ''));
       if (!isNetwork || attempt === 2) throw e;
       await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
     }

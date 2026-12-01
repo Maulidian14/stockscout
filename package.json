@@ -12,7 +12,8 @@
     "propose": "tsx src/cli/propose.ts",
     "execute": "tsx src/cli/execute.ts",
     "test-swap-sepolia": "tsx src/cli/test-swap-sepolia.ts",
-    "dryrun-mainnet": "tsx src/cli/dryrun-mainnet.ts"
+    "dryrun-mainnet": "tsx src/cli/dryrun-mainnet.ts",
+    "validate-router": "tsx src/cli/validate-router.ts"
   },
   "dependencies": {
     "dotenv": "^17.0.0",

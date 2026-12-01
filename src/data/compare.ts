@@ -23,6 +23,8 @@ export interface VenueComparison {
   premiumPct: number;
   fee: number;
   tick: number;
+  /** tickSpacing pool (kunci path Slipstream — BUKAN fee). */
+  tickSpacing: number;
 }
 
 export interface TokenComparison {
@@ -115,6 +117,7 @@ export async function bandingkanToken(ticker: string): Promise<TokenComparison> 
       premiumPct: ((p.priceUsd - navUsed) / navUsed) * 100,
       fee: p.fee,
       tick: p.tick,
+      tickSpacing: p.tickSpacing,
     };
   });
   venues.sort((a, b) => a.premiumPct - b.premiumPct);

@@ -2,17 +2,15 @@
 /**
  * CLI M2 — dryrun-mainnet: simulasi swap mainnet TANPA signing/dana.
  *
- * Yang divalidasi (read-only):
- *  1. Pool TSLAc/USDC ada + likuid (slot0).
- *  2. Aerodrome UniversalRouter ada (kode).
- *  3. Quote slot0 masuk akal.
- *  4. Simulasi UniversalRouter.execute V3_SWAP_EXACT_IN via eth_call DENGAN
- *     state override (beri saldo USDC palsu ke pemanggil) — bila RPC publik
- *     mendukung override dan call tidak revert, router + encoding terkonfirmasi.
- *     Bila RPC tidak mendukung override / call revert, laporkan apa adanya
- *     (bukan bukti router salah — hanya belum tervalidasi).
+ * ⚠️ DIGANTIKAN oleh `npm run validate-router` (src/cli/validate-router.ts).
+ * Hasil 1 Des 2026: UniversalRouter LAMA TERBUKTI TIDAK BISA meroute pool
+ * factory baru (dry-run execute REVERT; sumbernya memakai factory lama).
+ * Router yang benar = Aero SwapRouter (0x9Ee3...), tervalidasi via
+ * validate-router (exactInputSingle $1 -> 0,0024193 TSLAc).
+ * File ini dipertahankan sebagai arsip percobaan awal; jangan dipakai
+ * untuk validasi router. Untuk validasi, jalankan: npm run validate-router
  *
- * Pemakaian: npm run dryrun-mainnet -- [TSLA] [1.00]
+ * Pemakaian (arsip): npm run dryrun-mainnet -- [TSLA] [1.00]
  * TIDAK ada transaksi. TIDAK butuh private key.
  */
 import { createPublicClient, http, parseAbi, encodeAbiParameters, parseUnits, formatUnits } from 'viem';

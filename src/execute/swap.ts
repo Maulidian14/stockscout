@@ -9,9 +9,15 @@
  *    supaya tidak ada transaksi mainnet tanpa pendanaan/persetujuan pengguna.
  *  - Setiap eksekusi mengembalikan receipt + link Basescan (bukti).
  *
- * exactInputSingle (SwapRouter02 / Slipstream SwapRouter — interface sama):
- *   exactInputSingle((tokenIn, tokenOut, fee, recipient, amountIn,
- *                      amountOutMinimum, sqrtPriceLimitX96))
+ * exactInputSingle — DUA varian (struct berbeda!):
+ *  - Mainnet (Aero SwapRouter 0x9Ee3..., TERVVALIDASI 1 Des 2026):
+ *    (tokenIn, tokenOut, tickSpacing, recipient, deadline, amountIn,
+ *     amountOutMinimum, sqrtPriceLimitX96). Path memakai tickSpacing (10).
+ *  - Sepolia (Uniswap SwapRouter02):
+ *    (tokenIn, tokenOut, fee, recipient, amountIn, amountOutMinimum,
+ *     sqrtPriceLimitX96). Path memakai fee tier (500).
+ *  UniversalRouter LAMA TIDAK dipakai (terbukti tidak bisa meroute pool
+ *  factory baru — lihat chains.ts + build-progress.md).
  */
 import { createPublicClient, http, parseAbi, formatUnits } from 'viem';
 import { getAgentWallet, getAgentAddress } from './wallet.js';
@@ -24,7 +30,13 @@ const erc20Abi = parseAbi([
   'function decimals() view returns (uint8)',
 ]);
 
-const swapRouterAbi = parseAbi([
+/** Aero SwapRouter (mainnet) — struct memakai tickSpacing + deadline. */
+const aeroSwapRouterAbi = parseAbi([
+  'function exactInputSingle((address tokenIn, address tokenOut, int24 tickSpacing, address recipient, uint256 deadline, uint256 amountIn, uint256 amountOutMinimum, uint160 sqrtPriceLimitX96)) payable returns (uint256 amountOut)',
+]);
+
+/** Uniswap SwapRouter02 (Sepolia testnet) — struct memakai fee, tanpa deadline. */
+const uniswapSwapRouterAbi = parseAbi([
   'function exactInputSingle((address tokenIn, address tokenOut, uint24 fee, address recipient, uint256 amountIn, uint256 amountOutMinimum, uint160 sqrtPriceLimitX96)) payable returns (uint256 amountOut)',
 ]);
 
@@ -36,7 +48,10 @@ export interface SwapParams {
   tokenOutSymbol: string;
   tokenInDecimals: number;
   tokenOutDecimals: number;
+  /** Fee pool (untuk Uniswap Sepolia; untuk Aero hanya display/quote). */
   fee: number;
+  /** tickSpacing pool (untuk Aero SwapRouter mainnet). */
+  tickSpacing: number;
   amountIn: bigint;
   amountOutMinimum: bigint;
   /** Batas keamanan yang sudah dicek (jumlah/slippage/rekomendasi). */
@@ -108,27 +123,56 @@ export async function executeSwap(
     if (approveReceipt.status !== 'success') throw new Error(`Approve gagal (tx ${approveHash}).`);
   }
 
-  // 3. Swap exactInputSingle.
+  // 3. Swap exactInputSingle — ABI bercabang per rantai.
   // Perlindungan slippage: amountOutMinimum (dari quote segar + slippage).
-  const swapHash = await wallet.writeContract({
-    address: params.router,
-    abi: swapRouterAbi,
-    functionName: 'exactInputSingle',
-    args: [
-      {
-        tokenIn: params.tokenIn,
-        tokenOut: params.tokenOut,
-        fee: params.fee,
-        recipient: account.address,
-        amountIn: params.amountIn,
-        amountOutMinimum: params.amountOutMinimum,
-        sqrtPriceLimitX96: 0n,
-      },
-    ],
-    account,
-    chain: cfg.chain,
-    value: 0n,
-  });
+  let swapHash: `0x${string}`;
+  if (chainId === 8453) {
+    // Mainnet — Aero SwapRouter: struct (tokenIn, tokenOut, tickSpacing,
+    // recipient, deadline, amountIn, amountOutMinimum, sqrtPriceLimitX96).
+    const deadline = BigInt(Math.floor(Date.now() / 1000) + EXECUTION_LIMITS.deadlineSeconds);
+    swapHash = await wallet.writeContract({
+      address: params.router,
+      abi: aeroSwapRouterAbi,
+      functionName: 'exactInputSingle',
+      args: [
+        {
+          tokenIn: params.tokenIn,
+          tokenOut: params.tokenOut,
+          tickSpacing: params.tickSpacing,
+          recipient: account.address,
+          deadline,
+          amountIn: params.amountIn,
+          amountOutMinimum: params.amountOutMinimum,
+          sqrtPriceLimitX96: 0n,
+        },
+      ],
+      account,
+      chain: cfg.chain,
+      value: 0n,
+    });
+  } else {
+    // Sepolia testnet — Uniswap SwapRouter02: struct (tokenIn, tokenOut,
+    // fee, recipient, amountIn, amountOutMinimum, sqrtPriceLimitX96).
+    swapHash = await wallet.writeContract({
+      address: params.router,
+      abi: uniswapSwapRouterAbi,
+      functionName: 'exactInputSingle',
+      args: [
+        {
+          tokenIn: params.tokenIn,
+          tokenOut: params.tokenOut,
+          fee: params.fee,
+          recipient: account.address,
+          amountIn: params.amountIn,
+          amountOutMinimum: params.amountOutMinimum,
+          sqrtPriceLimitX96: 0n,
+        },
+      ],
+      account,
+      chain: cfg.chain,
+      value: 0n,
+    });
+  }
   const receipt = await publicClient.waitForTransactionReceipt({ hash: swapHash });
   if (receipt.status !== 'success') {
     throw new Error(`Swap REVERTED (tx ${swapHash}). Cek ${cfg.explorerTx(swapHash)}.`);

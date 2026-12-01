@@ -28,6 +28,8 @@ export interface ScoredVenue {
   priceUsd: number;
   premiumPct: number;
   fee: number;
+  /** tickSpacing pool (kunci path Slipstream untuk SwapRouter). */
+  tickSpacing: number;
   tvlUsd: number;
   score: ScoreBreakdown;
   recommendation: 'BELI' | 'PERTIMBANGKAN' | 'TUNGGU';
