@@ -165,4 +165,48 @@ export async function readPoolPrice(pool: `0x${string}`): Promise<PoolPrice> {
   };
 }
 
+export interface PoolBalances {
+  pool: `0x${string}`;
+  /** Saldo USDC di pool (unit USDC). */
+  usdc: number;
+  /** Saldo token saham di pool (unit token). */
+  stock: number;
+  /** Nilai total pool dalam USD (USDC + saham × harga). */
+  tvlUsd: number;
+}
+
+const erc20Abi = parseAbi([
+  'function balanceOf(address account) view returns (uint256)',
+  'function decimals() view returns (uint8)',
+]);
+
+/**
+ * TVL pool dari saldo ERC-20 yang dipegang kontrak pool (on-chain).
+ * Untuk pool CL, ini mencakup likuiditas aktif + non-aktif — dipakai sebagai
+ * proksi kedalaman (cukup untuk micro-trade $0,50–$1,00).
+ */
+export async function readPoolBalances(
+  pool: `0x${string}`,
+  stockContract: `0x${string}`,
+  stockPriceUsd: number,
+): Promise<PoolBalances> {
+  const [usdcRaw, stockRaw] = await Promise.all([
+    baseClient.readContract({
+      address: USDC_BASE,
+      abi: erc20Abi,
+      functionName: 'balanceOf',
+      args: [pool],
+    }),
+    baseClient.readContract({
+      address: stockContract,
+      abi: erc20Abi,
+      functionName: 'balanceOf',
+      args: [pool],
+    }),
+  ]);
+  const usdc = Number(formatUnits(usdcRaw, 6));
+  const stock = Number(formatUnits(stockRaw, 8));
+  return { pool, usdc, stock, tvlUsd: usdc + stock * stockPriceUsd };
+}
+
 export { USDC_BASE };

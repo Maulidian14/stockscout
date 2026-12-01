@@ -14,7 +14,7 @@ Proposal lengkap (rubrik, arsitektur, kelayakan): lihat dokumen proposal di repo
 | Modul | Isi | Status |
 |-------|-----|--------|
 | M0 Data | Tokenized Stocks API (Coinbase, tanpa key) + baca on-chain Base (viem): NAV Chainlink, `uiMultiplier`, harga pool Aerodrome Slipstream (slot0). `bandingkanToken(ticker)` → NAV vs harga DEX per venue + premium/diskon. | ✅ Selesai 1 Des 2026 |
-| M1 Research | Skor deterministik (gap NAV-harga, likuiditas, multiplier, status paused) + narasi LLM free-tier (narasi saja; angka tetap deterministik). Output: brief riset + rekomendasi. | 🔜 Berikutnya |
+| M1 Research | Skor deterministik (gap NAV-harga, likuiditas, multiplier, status paused) + narasi LLM free-tier (narasi saja; angka tetap deterministik). Output: brief riset + rekomendasi. | ✅ Selesai 1 Des 2026 |
 | M2 Execution | Propose → user approve → swap via router Aerodrome (EOA, tanpa smart contract custom). Testnet Base Sepolia dulu; mainnet hanya setelah pengguna mendanai/menyetujui. | 🔜 Setelah M1 |
 | M3 UI | Next.js/TS + wagmi/RainbowKit, deploy Vercel. | 🔜 |
 | M4 Proof-of-work | Diagram arsitektur orisinal + video demo + thread X harian. | 🔜 |
@@ -26,6 +26,8 @@ Proposal lengkap (rubrik, arsitektur, kelayakan): lihat dokumen proposal di repo
 npm install
 npm run compare -- TSLA        # satu ticker
 npm run compare -- all         # TSLA + NVDA + AAPL
+npm run research -- TSLA       # brief riset 1 halaman (skor + rekomendasi + narasi)
+npm run research -- all        # brief ketiga ticker, tersimpan di briefs/
 ```
 
 Contoh output (live, 1 Des 2026):

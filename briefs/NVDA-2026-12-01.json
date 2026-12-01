@@ -1,0 +1,58 @@
+{
+  "ticker": "NVDA",
+  "symbol": "NVDAc",
+  "name": "NVIDIA Corporation",
+  "generatedAt": "2026-12-01T02:23:56.936Z",
+  "generatedAtWib": "01 Des 2026, 09.23",
+  "nav": {
+    "used": 152.11278349,
+    "source": "api",
+    "ageHours": 2.8360933333333334,
+    "api": 152.11278349,
+    "onChain": 152.11278349
+  },
+  "multiplier": 1.0005379395763694,
+  "totalSupply": 73248.69727411,
+  "pausedFeatures": [],
+  "venues": [
+    {
+      "venue": "Aerodrome Slipstream (utama)",
+      "pool": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+      "priceUsd": 152.88555001362187,
+      "premiumPct": 0.5080220780212535,
+      "fee": 338,
+      "tvlUsd": 2112914.184635794,
+      "score": {
+        "navGap": 19.89303895971662,
+        "liquidity": 20,
+        "multiplier": 14.838618127089184,
+        "navFreshness": 15,
+        "paused": 10,
+        "total": 79.7316570868058
+      },
+      "recommendation": "PERTIMBANGKAN",
+      "reason": "Premium 0.51% di atas NAV — masih bisa dibeli, tapi tunggu harga mendekati NAV bila tidak buru-buru."
+    }
+  ],
+  "best": {
+    "venue": "Aerodrome Slipstream (utama)",
+    "pool": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+    "priceUsd": 152.88555001362187,
+    "premiumPct": 0.5080220780212535,
+    "fee": 338,
+    "tvlUsd": 2112914.184635794,
+    "score": {
+      "navGap": 19.89303895971662,
+      "liquidity": 20,
+      "multiplier": 14.838618127089184,
+      "navFreshness": 15,
+      "paused": 10,
+      "total": 79.7316570868058
+    },
+    "recommendation": "PERTIMBANGKAN",
+    "reason": "Premium 0.51% di atas NAV — masih bisa dibeli, tapi tunggu harga mendekati NAV bila tidak buru-buru."
+  },
+  "narration": "Token NVDAc saat ini berstatus PERTIMBANGKAN (skor 79.7/100) karena harga di Aerodrome Slipstream sebesar $152.89 mencatatkan premium +0.508% di atas NAV $152.11 (umur 2.8 jam). Premium 0.51% ini menandakan harga beli sedikit lebih mahal dari nilai saham aslinya, sehingga aset masih bisa dibeli namun disarankan menunggu harga mendekati NAV jika tidak buru-buru. Dengan multiplier 1.0005 dan likuiditas pool $2,112,914, risiko yang perlu diwaspadai adalah volatilitas di bursa terdesentralisasi yang sewaktu-waktu bisa memperlebar selisih harga token dengan nilai aset dasarnya secara tiba-tiba.",
+  "narrationSource": "gemini-3-flash-preview",
+  "premiumCostPer1Usd": 0.005080220780212535
+}

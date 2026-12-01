@@ -1,0 +1,76 @@
+{
+  "ticker": "TSLA",
+  "symbol": "TSLAc",
+  "name": "Tesla Inc.",
+  "generatedAt": "2026-12-01T02:23:47.179Z",
+  "generatedAtWib": "01 Des 2026, 09.23",
+  "nav": {
+    "used": 412.90999999,
+    "source": "api",
+    "ageHours": 5.363105277777778,
+    "api": 412.90999999,
+    "onChain": 412.90999999
+  },
+  "multiplier": 1,
+  "totalSupply": 6385.54837462,
+  "pausedFeatures": [],
+  "venues": [
+    {
+      "venue": "Aerodrome Slipstream (utama)",
+      "pool": "0x7A33000372f3F028f074182CCb9d16cBEEfBF920",
+      "priceUsd": 413.3344803321081,
+      "premiumPct": 0.1028021462590825,
+      "fee": 188,
+      "tvlUsd": 362835.7986492722,
+      "score": {
+        "navGap": 35.8879141496367,
+        "liquidity": 20,
+        "multiplier": 15,
+        "navFreshness": 15,
+        "paused": 10,
+        "total": 95.8879141496367
+      },
+      "recommendation": "BELI",
+      "reason": "Premium kecil (≤0,5%) di atas NAV — biaya ekstra untuk micro-trade bisa diabaikan."
+    },
+    {
+      "venue": "Aerodrome Slipstream (alt, fee 500)",
+      "pool": "0x469337fDcc5E8f38e2E4B670B04F57865D13a7BB",
+      "priceUsd": 413.2918983873954,
+      "premiumPct": 0.09248950071556467,
+      "fee": 500,
+      "tvlUsd": 30418.878008144406,
+      "score": {
+        "navGap": 36.300419971377416,
+        "liquidity": 12.268764223127157,
+        "multiplier": 15,
+        "navFreshness": 15,
+        "paused": 10,
+        "total": 88.56918419450457
+      },
+      "recommendation": "BELI",
+      "reason": "Premium kecil (≤0,5%) di atas NAV — biaya ekstra untuk micro-trade bisa diabaikan."
+    }
+  ],
+  "best": {
+    "venue": "Aerodrome Slipstream (utama)",
+    "pool": "0x7A33000372f3F028f074182CCb9d16cBEEfBF920",
+    "priceUsd": 413.3344803321081,
+    "premiumPct": 0.1028021462590825,
+    "fee": 188,
+    "tvlUsd": 362835.7986492722,
+    "score": {
+      "navGap": 35.8879141496367,
+      "liquidity": 20,
+      "multiplier": 15,
+      "navFreshness": 15,
+      "paused": 10,
+      "total": 95.8879141496367
+    },
+    "recommendation": "BELI",
+    "reason": "Premium kecil (≤0,5%) di atas NAV — biaya ekstra untuk micro-trade bisa diabaikan."
+  },
+  "narration": "TSLAc (Tesla Inc.) mendapatkan rekomendasi BELI dengan skor 95.9/100 karena harga di Aerodrome Slipstream sebesar $413.33 hanya memiliki premium +0.103% di atas NAV Chainlink senilai $412.91 (umur 5.4 jam). Premium tipis ini sangat menguntungkan karena pembeli hanya membayar sedikit di atas nilai aset asli, sehingga biaya ekstra untuk micro-trade dengan multiplier 1.0000 bisa diabaikan. Meskipun likuiditas pool sudah mencapai $362,836, risiko utama yang tetap perlu diwaspadai adalah volatilitas harga saham TSLA di pasar tradisional yang akan berdampak langsung pada nilai token.",
+  "narrationSource": "gemini-3-flash-preview",
+  "premiumCostPer1Usd": 0.001028021462590825
+}

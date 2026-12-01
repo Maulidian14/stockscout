@@ -1,0 +1,58 @@
+{
+  "ticker": "AAPL",
+  "symbol": "AAPLc",
+  "name": "Apple Inc.",
+  "generatedAt": "2026-12-01T02:24:13.060Z",
+  "generatedAtWib": "01 Des 2026, 09.24",
+  "nav": {
+    "used": 354.89649759,
+    "source": "api",
+    "ageHours": 8.53973888888889,
+    "api": 354.89649759,
+    "onChain": 354.89649759
+  },
+  "multiplier": 1.0005003893019802,
+  "totalSupply": 6094.12558444,
+  "pausedFeatures": [],
+  "venues": [
+    {
+      "venue": "Aerodrome Slipstream (utama)",
+      "pool": "0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6",
+      "priceUsd": 354.49595414599764,
+      "premiumPct": -0.11286204477146315,
+      "fee": 275,
+      "tvlUsd": 424590.64832657,
+      "score": {
+        "navGap": 40,
+        "liquidity": 20,
+        "multiplier": 14.849883209405954,
+        "navFreshness": 15,
+        "paused": 10,
+        "total": 99.84988320940596
+      },
+      "recommendation": "BELI",
+      "reason": "Harga di bawah/sama NAV — beli lebih murah dari nilai sahamnya."
+    }
+  ],
+  "best": {
+    "venue": "Aerodrome Slipstream (utama)",
+    "pool": "0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6",
+    "priceUsd": 354.49595414599764,
+    "premiumPct": -0.11286204477146315,
+    "fee": 275,
+    "tvlUsd": 424590.64832657,
+    "score": {
+      "navGap": 40,
+      "liquidity": 20,
+      "multiplier": 14.849883209405954,
+      "navFreshness": 15,
+      "paused": 10,
+      "total": 99.84988320940596
+    },
+    "recommendation": "BELI",
+    "reason": "Harga di bawah/sama NAV — beli lebih murah dari nilai sahamnya."
+  },
+  "narration": "Rekomendasi BELI dengan skor 99.8/100 ini muncul karena harga AAPLc di Aerodrome Slipstream sebesar $354.50 sedang diskon 0.113% di bawah NAV Chainlink senilai $354.90 (umur 8.5 jam). Secara teknis, diskon ini memungkinkan pembeli mendapatkan eksposur terhadap saham AAPL dengan multiplier 1.0005 pada harga yang lebih murah daripada nilai aset bersihnya. Meski didukung likuiditas pool sebesar $424,591, pengguna perlu tetap mewaspadai risiko *price lag* atau perubahan harga pasar yang bisa terjadi sebelum data NAV diperbarui kembali.",
+  "narrationSource": "gemini-3-flash-preview",
+  "premiumCostPer1Usd": 0
+}
